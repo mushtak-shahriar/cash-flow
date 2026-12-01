@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASH FLOW KING</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #171d26 0%, #090c10 75%);
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Background subtle marquee strip */
+    .bg-ticker {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      pointer-events: none;
+      opacity: 0.06;
+      z-index: 1;
+      transform: rotate(-8deg) scale(1.15);
+    }
+
+    .ticker-row {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 0.25em;
+      white-space: nowrap;
+      color: #facc15;
+    }
+
+    .card {
+      position: relative;
+      text-align: center;
+      padding: 32px 40px;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 16px;
+      background: rgba(20, 25, 34, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      z-index: 10;
+      max-width: 420px;
+      width: 90%;
+    }
+
+    .card h1 {
+      font-size: 1.65rem;
+      letter-spacing: 0.06em;
+      color: #facc15;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    button {
+      padding: 11px 22px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #090c10;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.3);
+    }
+
+    /* Floating photo + CASH FLOW KING combo item */
+    .drop-item {
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 20;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.15s ease;
+    }
+
+    .drop-item:hover {
+      transform: scale(1.08) !important;
+      z-index: 30;
+    }
+
+    .drop-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid rgba(250, 204, 21, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .cashflow-tag {
+      background: linear-gradient(90deg, #facc15, #f59e0b);
+      color: #090c10;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Standalone floating CASH FLOW KING popups */
+    .floating-text {
+      position: fixed;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #facc15;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85), 0 0 14px rgba(250, 204, 21, 0.35);
+      pointer-events: none;
+      z-index: 25;
+      white-space: nowrap;
+      animation: floatUpFade 2.2s ease-out forwards;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes floatUpFade {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.85);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-48px) scale(1.06);
+      }
+    }
+
+    .exit-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 60;
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .exit-btn:hover {
+      background: rgba(220, 38, 38, 1);
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ticker" aria-hidden="true">
+    <div class="ticker-row">CASH FLOW KING • CASH FLOW KING • CASH FLOW KING •</div>
+    <div class="ticker-row">CASH FLOW KING • CASH FLOW KING • CASH FLOW KING •</div>
+    <div class="ticker-row">CASH FLOW KING • CASH FLOW KING • CASH FLOW KING •</div>
+    <div class="ticker-row">CASH FLOW KING • CASH FLOW KING • CASH FLOW KING •</div>
+  </div>
+
+  <button class="exit-btn" id="stopBtn" title="Stop">Stop (Esc)</button>
+
+  <div class="card" id="startCard">
+    <h1>CASH FLOW KING</h1>
+    <p>Tap below to launch the live preview experience.</p>
+    <button id="startBtn">Launch</button>
+  </div>
+
+  <script>
+    const IMAGE_SRC = "./toki.jpeg";
+    const BRAND_TEXT = "CASH FLOW KING";
+    const MAX_ITEMS = 32;
+
+    let itemSpawner = null;
+    let textSpawner = null;
+
+    function spawnPhotoWithLabel(customX = null, customY = null) {
+      const existing = document.querySelectorAll(".drop-item");
+      if (existing.length >= MAX_ITEMS) {
+        existing[0].remove();
+      }
+
+      const size = Math.floor(Math.random() * 55) + 85; // 85px - 140px
+      const maxX = Math.max(0, window.innerWidth - size - 16);
+      const maxY = Math.max(0, window.innerHeight - size - 36);
+
+      const x = customX !== null
+        ? Math.min(maxX, Math.max(8, customX - size / 2))
+        : Math.floor(Math.random() * (maxX + 1)) + 8;
+      const y = customY !== null
+        ? Math.min(maxY, Math.max(8, customY - size / 2))
+        : Math.floor(Math.random() * (maxY + 1)) + 8;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "drop-item";
+      wrapper.style.width = `${size}px`;
+      wrapper.style.left = `${x}px`;
+      wrapper.style.top = `${y}px`;
+
+      const tilt = Math.floor(Math.random() * 24) - 12; // -12deg to +12deg (readable!)
+      wrapper.style.transform = `rotate(${tilt}deg)`;
+
+      const img = document.createElement("img");
+      img.src = IMAGE_SRC;
+      img.alt = BRAND_TEXT;
+
+      const badge = document.createElement("span");
+      badge.className = "cashflow-tag";
+      badge.textContent = BRAND_TEXT;
+
+      wrapper.appendChild(img);
+      wrapper.appendChild(badge);
+
+      wrapper.addEventListener("click", (e) => {
+        e.stopPropagation();
+        wrapper.remove();
+      });
+
+      document.body.appendChild(wrapper);
+    }
+
+    function spawnFloatingText(customX = null, customY = null) {
+      const el = document.createElement("div");
+      el.className = "floating-text";
+      el.textContent = BRAND_TEXT;
+
+      const fontSize = (Math.random() * 0.75 + 0.95).toFixed(2); // 0.95rem - 1.70rem
+      el.style.fontSize = `${fontSize}rem`;
+
+      const x = customX !== null
+        ? Math.min(window.innerWidth - 190, Math.max(12, customX - 70))
+        : Math.floor(Math.random() * Math.max(20, window.innerWidth - 210)) + 12;
+      const y = customY !== null
+        ? Math.min(window.innerHeight - 60, Math.max(30, customY))
+        : Math.floor(Math.random() * Math.max(40, window.innerHeight - 90)) + 30;
+
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    function startExperience() {
+      document.getElementById("startCard").style.display = "none";
+      stopIntervals();
+
+      spawnPhotoWithLabel();
+      spawnFloatingText();
+
+      itemSpawner = setInterval(() => spawnPhotoWithLabel(), 550);
+      textSpawner = setInterval(() => spawnFloatingText(), 700);
+    }
+
+    function stopIntervals() {
+      if (itemSpawner) clearInterval(itemSpawner);
+      if (textSpawner) clearInterval(textSpawner);
+      itemSpawner = null;
+      textSpawner = null;
+    }
+
+    function resetExperience() {
+      stopIntervals();
+      document.querySelectorAll(".drop-item, .floating-text").forEach((el) => el.remove());
+      document.getElementById("startCard").style.display = "block";
+    }
+
+    document.getElementById("startBtn").addEventListener("click", startExperience);
+    document.getElementById("stopBtn").addEventListener("click", resetExperience);
+
+    document.addEventListener("click", (e) => {
+      if (itemSpawner && e.target.id !== "stopBtn" && !e.target.closest("#startCard")) {
+        spawnPhotoWithLabel(e.clientX, e.clientY);
+        spawnFloatingText(e.clientX, e.clientY - 24);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") resetExperience();
+    });
+  </script>
+</body>
+</html>
